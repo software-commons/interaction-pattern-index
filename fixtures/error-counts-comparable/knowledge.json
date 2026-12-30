@@ -1,0 +1,224 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "interaction-pattern-index-fixture-error-counts-comparable",
+  "edition": "0.1.0",
+  "source": "1aa6dec15dead9c18082e0e4c5578ab086f0f165a0b430280ca9eac00c8d0db6",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Require observed baseline and alternative task errors for the same cohort and task with positive denominators. The check establishes neither an improvement nor its cause.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "interaction-pattern-index/error-counts-comparable",
+    "edition": "0.1.0",
+    "fields": {
+      "task": "string",
+      "cohort": "string",
+      "metric": "string"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "error-counts-comparable": {
+        "kind": "rule",
+        "explanation": "Require observed baseline and alternative task errors for the same cohort and task with positive denominators. The check establishes neither an improvement nor its cause.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "task": "string",
+          "cohort": "string",
+          "metric": "string",
+          "observed": "boolean",
+          "baselineAttempts": "integer",
+          "baselineErrors": "integer",
+          "alternativeAttempts": "integer",
+          "alternativeErrors": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "task"
+                },
+                {
+                  "field": "task"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "cohort"
+                },
+                {
+                  "field": "cohort"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "metric"
+                },
+                {
+                  "field": "metric"
+                }
+              ]
+            },
+            {
+              "input": "observed"
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "baselineAttempts"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "baselineErrors"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "baselineErrors"
+                },
+                {
+                  "input": "baselineAttempts"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "alternativeAttempts"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "alternativeErrors"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "alternativeErrors"
+                },
+                {
+                  "input": "alternativeAttempts"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/error-counts-comparable/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/error-counts-comparable/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/error-counts-comparable/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "task": {
+          "value": "reorder",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "cohort": {
+          "value": "new-operators",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "metric": {
+          "value": "attempts-with-error",
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "task": {
+          "value": "reorder",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "cohort": {
+          "value": "new-operators",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "metric": {
+          "value": "attempts-with-error",
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "interaction-pattern-index-fixture-complete-input-path",
+  "edition": "0.1.0",
+  "source": "6019bbf81b22d55451f5086d5a153835b36d850b5b0742291913fec52f3f4ca2",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check that one required input mode reaches every step of this reorder action in the specified context, including confirmation and cancellation.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "interaction-pattern-index/complete-input-path",
+    "edition": "0.1.0",
+    "fields": {
+      "requiredMode": "string",
+      "context": "string",
+      "minimumItems": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "complete-input-path": {
+        "kind": "rule",
+        "explanation": "Check that one required input mode reaches every step of this reorder action in the specified context, including confirmation and cancellation.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "context": "string",
+          "items": "integer",
+          "selectModes": "strings",
+          "moveModes": "strings",
+          "confirmModes": "strings",
+          "cancelModes": "strings"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "context"
+                },
+                {
+                  "field": "context"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "minimumItems"
+                },
+                {
+                  "input": "items"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "input": "selectModes"
+                },
+                {
+                  "field": "requiredMode"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "input": "moveModes"
+                },
+                {
+                  "field": "requiredMode"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "input": "confirmModes"
+                },
+                {
+                  "field": "requiredMode"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "input": "cancelModes"
+                },
+                {
+                  "field": "requiredMode"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/complete-input-path/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/complete-input-path/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/complete-input-path/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "requiredMode": {
+          "value": "keyboard",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "context": {
+          "value": "list-edit",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "minimumItems": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "requiredMode": {
+          "value": "keyboard",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "context": {
+          "value": "list-edit",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "minimumItems": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

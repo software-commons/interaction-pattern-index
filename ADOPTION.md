@@ -19,6 +19,9 @@ Follow keyboard and pointer alternatives. Distinguish pending, cancelled, commit
 
 - [cancel-pending](fixtures/cancel-pending/knowledge.json) — Check the cancellable state and action before the irreversible handoff. At the handoff cancellation ends. The conflict case disputes `handoff`.
 - [confirm-saved](fixtures/confirm-saved/knowledge.json) — Show a saved acknowledgement only for the current revision after commit and with a recognized feedback channel. The conflict case disputes `revision`.
+- [recover-save](fixtures/recover-save/knowledge.json) — After a pending save fails, keep the unsaved draft visible and retry the same revision. The retry must reenter pending state within the attempt budget. The conflict case disputes `revision`.
+- [complete-input-path](fixtures/complete-input-path/knowledge.json) — Check that one required input mode reaches every step of this reorder action in the specified context, including confirmation and cancellation. The conflict case disputes `requiredMode`.
+- [error-counts-comparable](fixtures/error-counts-comparable/knowledge.json) — Require observed baseline and alternative task errors for the same cohort and task with positive denominators. The check establishes neither an improvement nor its cause. The conflict case disputes `metric`.
 
 The supported state models a premise inside a synthetic fixture only.
 Source is SHA-256 of the compact, sorted JSON array containing the records array

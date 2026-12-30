@@ -52,6 +52,60 @@
         "derived"
       ],
       "targeted_review": true
+    },
+    "recover-save": {
+      "scope_dimensions": [
+        "pattern",
+        "modality",
+        "state",
+        "revision",
+        "retry-state",
+        "attempts"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "complete-input-path": {
+      "scope_dimensions": [
+        "pattern",
+        "modality",
+        "state",
+        "required-mode",
+        "context",
+        "minimum-items"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "error-counts-comparable": {
+      "scope_dimensions": [
+        "pattern",
+        "modality",
+        "state",
+        "task",
+        "cohort",
+        "metric"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
     }
   }
 }

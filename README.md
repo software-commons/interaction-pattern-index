@@ -2,7 +2,7 @@
 
 Compare ways people can act through an interface and recognize the result.
 
-The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for cancel-pending, confirm-saved. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for cancel-pending, confirm-saved, recover-save, complete-input-path, error-counts-comparable. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Intended coverage
 
