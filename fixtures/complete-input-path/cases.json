@@ -1,0 +1,260 @@
+[
+  {
+    "operation": "complete-input-path",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "context": "list-edit",
+      "items": 4,
+      "selectModes": [
+        "pointer",
+        "keyboard"
+      ],
+      "moveModes": [
+        "keyboard"
+      ],
+      "confirmModes": [
+        "keyboard"
+      ],
+      "cancelModes": [
+        "keyboard"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "complete-input-path",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "context": "list-edit",
+      "items": 4,
+      "selectModes": [
+        "pointer",
+        "keyboard"
+      ],
+      "moveModes": [
+        "pointer"
+      ],
+      "confirmModes": [
+        "keyboard"
+      ],
+      "cancelModes": [
+        "keyboard"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "complete-input-path",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "context": "list-edit",
+      "items": 2,
+      "selectModes": [
+        "pointer",
+        "keyboard"
+      ],
+      "moveModes": [
+        "keyboard"
+      ],
+      "confirmModes": [
+        "keyboard"
+      ],
+      "cancelModes": [
+        "keyboard"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "complete-input-path",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "context": "list-edit",
+      "items": 4,
+      "selectModes": [
+        "pointer",
+        "keyboard"
+      ],
+      "moveModes": [
+        "keyboard"
+      ],
+      "confirmModes": [
+        "keyboard"
+      ],
+      "cancelModes": [
+        "keyboard"
+      ]
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "complete-input-path",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "context": "list-read",
+      "items": 4,
+      "selectModes": [
+        "pointer",
+        "keyboard"
+      ],
+      "moveModes": [
+        "keyboard"
+      ],
+      "confirmModes": [
+        "keyboard"
+      ],
+      "cancelModes": [
+        "keyboard"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "complete-input-path",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "context": "list-edit",
+      "items": 1,
+      "selectModes": [
+        "pointer",
+        "keyboard"
+      ],
+      "moveModes": [
+        "keyboard"
+      ],
+      "confirmModes": [
+        "keyboard"
+      ],
+      "cancelModes": [
+        "keyboard"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "complete-input-path",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "context": "list-edit",
+      "items": 4,
+      "selectModes": [
+        "pointer"
+      ],
+      "moveModes": [
+        "keyboard"
+      ],
+      "confirmModes": [
+        "keyboard"
+      ],
+      "cancelModes": [
+        "keyboard"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "complete-input-path",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "context": "list-edit",
+      "items": 4,
+      "selectModes": [
+        "pointer",
+        "keyboard"
+      ],
+      "moveModes": [
+        "keyboard"
+      ],
+      "confirmModes": [],
+      "cancelModes": [
+        "keyboard"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "complete-input-path",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "context": "list-edit",
+      "items": 4,
+      "selectModes": [
+        "pointer",
+        "keyboard"
+      ],
+      "moveModes": [
+        "keyboard"
+      ],
+      "confirmModes": [
+        "keyboard"
+      ],
+      "cancelModes": [
+        "keyboard-shortcut"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "complete-input-path",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "context": "list-edit",
+      "items": 4,
+      "selectModes": [
+        "pointer",
+        "keyboard"
+      ],
+      "moveModes": [
+        "pointer",
+        "keyboard"
+      ],
+      "confirmModes": [
+        "keyboard"
+      ],
+      "cancelModes": [
+        "keyboard"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  }
+]

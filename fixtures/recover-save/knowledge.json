@@ -1,0 +1,192 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "interaction-pattern-index-fixture-recover-save",
+  "edition": "0.1.0",
+  "source": "79824b5912db90ab88cc17490c0fd484dc49d0859155422c30e21aa056de45e8",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "After a pending save fails, keep the unsaved draft visible and retry the same revision. The retry must reenter pending state within the attempt budget.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "interaction-pattern-index/recover-save",
+    "edition": "0.1.0",
+    "fields": {
+      "revision": "integer",
+      "retryState": "string",
+      "attempts": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "recover-save": {
+        "kind": "rule",
+        "explanation": "After a pending save fails, keep the unsaved draft visible and retry the same revision. The retry must reenter pending state within the attempt budget.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "previous": "string",
+          "failure": "string",
+          "draftVisible": "boolean",
+          "revision": "integer",
+          "attempt": "integer",
+          "nextState": "string"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "previous"
+                },
+                {
+                  "const": "pending"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "failure"
+                },
+                {
+                  "const": "save-error"
+                }
+              ]
+            },
+            {
+              "input": "draftVisible"
+            },
+            {
+              "eq": [
+                {
+                  "input": "revision"
+                },
+                {
+                  "field": "revision"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "attempt"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "attempt"
+                },
+                {
+                  "field": "attempts"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "nextState"
+                },
+                {
+                  "field": "retryState"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/recover-save/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/recover-save/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/recover-save/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "revision": {
+          "value": 7,
+          "evidence": [
+            "premise"
+          ]
+        },
+        "retryState": {
+          "value": "pending",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "attempts": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "revision": {
+          "value": 7,
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "retryState": {
+          "value": "pending",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "attempts": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

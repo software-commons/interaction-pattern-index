@@ -1,0 +1,142 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "interaction-pattern-index-fixture-confirm-saved",
+  "edition": "0.1.0",
+  "source": "5beafd9b98037d05a3a7a525fb73fb989901f80f7bf8275f38033b41384ec7d9",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Show a saved acknowledgement only for the current revision after commit and with a recognized feedback channel.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "interaction-pattern-index/confirm-saved",
+    "edition": "0.1.0",
+    "fields": {
+      "revision": "integer",
+      "channels": "strings"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "confirm-saved": {
+        "kind": "rule",
+        "explanation": "Show a saved acknowledgement only for the current revision after commit and with a recognized feedback channel.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "revision": "integer",
+          "committed": "boolean",
+          "channel": "string"
+        },
+        "expression": {
+          "all": [
+            {
+              "input": "committed"
+            },
+            {
+              "eq": [
+                {
+                  "input": "revision"
+                },
+                {
+                  "field": "revision"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "field": "channels"
+                },
+                {
+                  "input": "channel"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/confirm-saved/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/confirm-saved/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/confirm-saved/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "revision": {
+          "value": 7,
+          "evidence": [
+            "premise"
+          ]
+        },
+        "channels": {
+          "value": [
+            "live-region",
+            "status-line"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "revision": {
+          "value": 7,
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "channels": {
+          "value": [
+            "live-region",
+            "status-line"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

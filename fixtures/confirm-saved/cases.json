@@ -1,0 +1,58 @@
+[
+  {
+    "operation": "confirm-saved",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "revision": 7,
+      "committed": true,
+      "channel": "live-region"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "confirm-saved",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "revision": 6,
+      "committed": true,
+      "channel": "live-region"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "confirm-saved",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "revision": 7,
+      "committed": true,
+      "channel": "status-line"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "confirm-saved",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "revision": 7,
+      "committed": true,
+      "channel": "live-region"
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

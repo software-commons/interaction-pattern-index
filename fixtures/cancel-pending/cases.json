@@ -1,0 +1,58 @@
+[
+  {
+    "operation": "cancel-pending",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "state": "pending",
+      "action": "escape",
+      "tick": 2
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "cancel-pending",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "state": "pending",
+      "action": "escape",
+      "tick": 10
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "cancel-pending",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "state": "pending",
+      "action": "escape",
+      "tick": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "cancel-pending",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "state": "pending",
+      "action": "escape",
+      "tick": 2
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

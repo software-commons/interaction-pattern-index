@@ -1,0 +1,249 @@
+[
+  {
+    "operation": "error-counts-comparable",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "task": "reorder",
+      "cohort": "new-operators",
+      "metric": "attempts-with-error",
+      "observed": true,
+      "baselineAttempts": 10,
+      "baselineErrors": 2,
+      "alternativeAttempts": 12,
+      "alternativeErrors": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "error-counts-comparable",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "reorder",
+      "cohort": "new-operators",
+      "metric": "attempts-with-error",
+      "observed": false,
+      "baselineAttempts": 10,
+      "baselineErrors": 2,
+      "alternativeAttempts": 12,
+      "alternativeErrors": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "error-counts-comparable",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "task": "reorder",
+      "cohort": "new-operators",
+      "metric": "attempts-with-error",
+      "observed": true,
+      "baselineAttempts": 10,
+      "baselineErrors": 2,
+      "alternativeAttempts": 12,
+      "alternativeErrors": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "error-counts-comparable",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "task": "reorder",
+      "cohort": "new-operators",
+      "metric": "attempts-with-error",
+      "observed": true,
+      "baselineAttempts": 10,
+      "baselineErrors": 2,
+      "alternativeAttempts": 12,
+      "alternativeErrors": 3
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "error-counts-comparable",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "reorder",
+      "cohort": "new-operators",
+      "metric": "attempts-with-error",
+      "observed": true,
+      "baselineAttempts": 0,
+      "baselineErrors": 0,
+      "alternativeAttempts": 12,
+      "alternativeErrors": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "error-counts-comparable",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "reorder",
+      "cohort": "new-operators",
+      "metric": "attempts-with-error",
+      "observed": true,
+      "baselineAttempts": 10,
+      "baselineErrors": 2,
+      "alternativeAttempts": 0,
+      "alternativeErrors": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "error-counts-comparable",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "task": "reorder",
+      "cohort": "new-operators",
+      "metric": "attempts-with-error",
+      "observed": true,
+      "baselineAttempts": 10,
+      "baselineErrors": 2,
+      "alternativeAttempts": 12,
+      "alternativeErrors": 12
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "error-counts-comparable",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "reorder",
+      "cohort": "new-operators",
+      "metric": "attempts-with-error",
+      "observed": true,
+      "baselineAttempts": 10,
+      "baselineErrors": 2,
+      "alternativeAttempts": 12,
+      "alternativeErrors": 13
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "error-counts-comparable",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "reorder",
+      "cohort": "new-operators",
+      "metric": "attempts-with-error",
+      "observed": true,
+      "baselineAttempts": 10,
+      "baselineErrors": -1,
+      "alternativeAttempts": 12,
+      "alternativeErrors": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "error-counts-comparable",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "reorder",
+      "cohort": "new-operators",
+      "metric": "attempts-with-error",
+      "observed": true,
+      "baselineAttempts": 10,
+      "baselineErrors": 11,
+      "alternativeAttempts": 12,
+      "alternativeErrors": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "error-counts-comparable",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "edit",
+      "cohort": "new-operators",
+      "metric": "attempts-with-error",
+      "observed": true,
+      "baselineAttempts": 10,
+      "baselineErrors": 2,
+      "alternativeAttempts": 12,
+      "alternativeErrors": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "error-counts-comparable",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "reorder",
+      "cohort": "experts",
+      "metric": "attempts-with-error",
+      "observed": true,
+      "baselineAttempts": 10,
+      "baselineErrors": 2,
+      "alternativeAttempts": 12,
+      "alternativeErrors": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "error-counts-comparable",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "task": "reorder",
+      "cohort": "new-operators",
+      "metric": "edit-count",
+      "observed": true,
+      "baselineAttempts": 10,
+      "baselineErrors": 2,
+      "alternativeAttempts": 12,
+      "alternativeErrors": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

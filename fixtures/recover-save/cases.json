@@ -1,0 +1,172 @@
+[
+  {
+    "operation": "recover-save",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "previous": "pending",
+      "failure": "save-error",
+      "draftVisible": true,
+      "revision": 7,
+      "attempt": 1,
+      "nextState": "pending"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "recover-save",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "previous": "pending",
+      "failure": "save-error",
+      "draftVisible": false,
+      "revision": 7,
+      "attempt": 1,
+      "nextState": "pending"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "recover-save",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "previous": "pending",
+      "failure": "save-error",
+      "draftVisible": true,
+      "revision": 7,
+      "attempt": 2,
+      "nextState": "pending"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "recover-save",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "previous": "pending",
+      "failure": "save-error",
+      "draftVisible": true,
+      "revision": 7,
+      "attempt": 1,
+      "nextState": "pending"
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "recover-save",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "previous": "saved",
+      "failure": "save-error",
+      "draftVisible": true,
+      "revision": 7,
+      "attempt": 1,
+      "nextState": "pending"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "recover-save",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "previous": "pending",
+      "failure": "load-error",
+      "draftVisible": true,
+      "revision": 7,
+      "attempt": 1,
+      "nextState": "pending"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "recover-save",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "previous": "pending",
+      "failure": "save-error",
+      "draftVisible": true,
+      "revision": 6,
+      "attempt": 1,
+      "nextState": "pending"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "recover-save",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "previous": "pending",
+      "failure": "save-error",
+      "draftVisible": true,
+      "revision": 7,
+      "attempt": 0,
+      "nextState": "pending"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "recover-save",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "previous": "pending",
+      "failure": "save-error",
+      "draftVisible": true,
+      "revision": 7,
+      "attempt": 3,
+      "nextState": "pending"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "recover-save",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "previous": "pending",
+      "failure": "save-error",
+      "draftVisible": true,
+      "revision": 7,
+      "attempt": 1,
+      "nextState": "saved"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]
