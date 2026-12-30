@@ -2,7 +2,7 @@
 
 Compare ways people can act through an interface and recognize the result.
 
-The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for cancel-pending, confirm-saved, recover-save, complete-input-path, error-counts-comparable. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+The [adopted review process](ADOPTION.md) includes executable, synthetic examples for cancel-pending, confirm-saved, recover-save, complete-input-path, error-counts-comparable. The charter below describes intended coverage. Scientific review, qualification and distribution remain open.
 
 ## Intended coverage
 
@@ -20,3 +20,7 @@ Human mechanisms, visual style prescriptions and measured effects are outside sc
 Interaction specifications, accessibility pattern guides and documented demonstrations should describe states and alternatives. A described pattern cannot establish usability for a population.
 
 [Software Commons knowledge architecture](https://github.com/software-commons/.github/blob/main/docs/KNOWLEDGE_ARCHITECTURE.md)
+
+## License and attribution
+
+For authorized original contributions, [Apache-2.0](LICENSE) covers code and tests. [CC BY 4.0](LICENSE-DATA) covers data and documentation. Credit Software Commons Interaction Pattern Index contributors and retain individual credits. See [NOTICE](NOTICE) for attribution, exclusions and upstream terms. Existing grants and specific notices remain in effect.
