@@ -2,7 +2,7 @@
 
 Compare ways people can act through an interface and recognize the result.
 
-**Planned.** This charter describes intended work. It provides no dataset, implementation, qualification or release.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for cancel-pending, confirm-saved. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Intended coverage
 

@@ -1,0 +1,172 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "interaction-pattern-index-fixture-cancel-pending",
+  "edition": "0.1.0",
+  "source": "e3865d9d3c9f23a67ec6711b7ffa106918a749de2da39c43a7d304f20f26df79",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check the cancellable state and action before the irreversible handoff. At the handoff cancellation ends.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "interaction-pattern-index/cancel-pending",
+    "edition": "0.1.0",
+    "fields": {
+      "state": "string",
+      "actions": "strings",
+      "handoff": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "cancel-pending": {
+        "kind": "rule",
+        "explanation": "Check the cancellable state and action before the irreversible handoff. At the handoff cancellation ends.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "state": "string",
+          "action": "string",
+          "tick": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "state"
+                },
+                {
+                  "input": "state"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "field": "actions"
+                },
+                {
+                  "input": "action"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "tick"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "tick"
+                },
+                {
+                  "field": "handoff"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/cancel-pending/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/cancel-pending/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/cancel-pending/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "state": {
+          "value": "pending",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "actions": {
+          "value": [
+            "escape",
+            "cancel-button"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "handoff": {
+          "value": 10,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "state": {
+          "value": "pending",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "actions": {
+          "value": [
+            "escape",
+            "cancel-button"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "handoff": {
+          "value": 10,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}
