@@ -1,0 +1,130 @@
+{
+  "study_base": "4c0ed64e79b33fe1ac5175956cee31083206bf42",
+  "predecessor": null,
+  "frames": [
+    {
+      "task": "accordion-01",
+      "cutoff": "2026-12-31T06:21:33Z",
+      "population": "Four questions about header activation and state in the 29 November 2021 WAI-ARIA Authoring Practices 1.2 Note",
+      "method": "Directed inspection of section 3.1, the publication history, alternative descriptions and corrections. Independent review followed discovery.",
+      "planned": [
+        "aac92e6fd804469eb9d0a42322dfd8ec",
+        "b31085f1062d4d4ba0e3414604635522",
+        "f15064a9ffef4d9da9592c898a0c87f7",
+        "fda7cfa6f08d45408b57fe1d7c45a5f0"
+      ],
+      "depth": "Four questions examined. Two independent readings of the keyboard and state passages for three. The pointer transition lacks explicit documentation in the examined pattern text.",
+      "open": 4,
+      "examined": 4,
+      "unresolved": [
+        "fda7cfa6f08d45408b57fe1d7c45a5f0"
+      ],
+      "documented_revisions": 3,
+      "admitted": 0,
+      "qualified": 0,
+      "outside": [
+        "Current guidance",
+        "Implementations",
+        "Conformance",
+        "User outcomes",
+        "Synthetic save exercise"
+      ]
+    }
+  ],
+  "reconciliation": "Group by guide, edition, pattern, control, starting state, input and panel constraints. Distinguish an unavailable action from the state of the visible panel. Retain the pointer question separately.",
+  "comparability": "One historical source family. The 2022 publication notice supplies context only. No equivalence to a realized widget or to another pattern.",
+  "evidence": [
+    {
+      "path": "registry/candidates/aac92e6fd804469eb9d0a42322dfd8ec.json",
+      "sha256": "0a1cad9482ac15220f79834cc55796e054f9d0861ddadde2b413b212239a2785"
+    },
+    {
+      "path": "registry/candidates/b31085f1062d4d4ba0e3414604635522.json",
+      "sha256": "3457f2d7c885a9a6f6ac467f99115a0c8a24b8e87b773ccad9c693ee67d28803"
+    },
+    {
+      "path": "registry/candidates/f15064a9ffef4d9da9592c898a0c87f7.json",
+      "sha256": "91b57ca633948717a8643bd55f6d40a490938ea5cf48660b4f6d262768c4e7bf"
+    },
+    {
+      "path": "registry/candidates/fda7cfa6f08d45408b57fe1d7c45a5f0.json",
+      "sha256": "0ca82d6d477dcdcff0e6ca9ae3f388dd6c0d60e26f454117e6dd1a1c8f70c7b1"
+    },
+    {
+      "path": "sces/artifacts/accordion-01/research.jsonl",
+      "sha256": "ac2ebc2e4b22fb17e87f4dc99363a4ac64289e81384c65279731c5316b98b817"
+    },
+    {
+      "path": "sces/artifacts/accordion-01/review.jsonl",
+      "sha256": "da451c8ce1d85c7890b51c062ec85d533edf783c1c7a0e648d194b6d90426aaf"
+    },
+    {
+      "path": "sces/records/claim/apg-2021-close--1.json",
+      "sha256": "c667fda69e8c44dae278bbcb4e450deefbb97a5f48bc9d7a4d60cb31f27d7523"
+    },
+    {
+      "path": "sces/records/claim/apg-2021-held--1.json",
+      "sha256": "1809ee0a860d5ecd47f65ae248eff35b7610f71ed221b2342fc17581bbdf8e2b"
+    },
+    {
+      "path": "sces/records/claim/apg-2021-open--1.json",
+      "sha256": "d03f3feee477a1b7ce476b85cb4cd83ee76702f1cc21bb32c4ee5b32185a572b"
+    },
+    {
+      "path": "sces/records/dependency/apg-2021-close-pattern--1.json",
+      "sha256": "9506ae288c518bac7c613bbdd0445166c09f26905888ddde415e8aca06735691"
+    },
+    {
+      "path": "sces/records/dependency/apg-2021-close-status--1.json",
+      "sha256": "4bde5a71dc58efcacf1a3271ace56e71ffd41b0242277a55429e063600e1ba12"
+    },
+    {
+      "path": "sces/records/dependency/apg-2021-held-pattern--1.json",
+      "sha256": "6d3ce4754166362fbc364dd736b0d7f989a1103a2e297ff59fca4c40820fa5cf"
+    },
+    {
+      "path": "sces/records/dependency/apg-2021-held-status--1.json",
+      "sha256": "0902ecbf40a504e4160de007d22f796ae317457fe7bbf875c36d1b20b8cf212f"
+    },
+    {
+      "path": "sces/records/dependency/apg-2021-open-pattern--1.json",
+      "sha256": "a8fe391c92a42f6399ba8da12a1c567bd6d1d6c7661e1d8e12f88a37145b0d3f"
+    },
+    {
+      "path": "sces/records/dependency/apg-2021-open-status--1.json",
+      "sha256": "d96ba4ed6698b8eba0bbd5b6fc296a5a99f9c5652fa72c3f7cf3304694d754fb"
+    },
+    {
+      "path": "sces/records/source/w3c-apg-note-2021--1.json",
+      "sha256": "3b709f32f38a9a5f684885392905e622a32e8d11ba23fdb2a5bf2ae7f1369add"
+    },
+    {
+      "path": "sces/records/source/w3c-apg-retirement-2022--1.json",
+      "sha256": "f09ca6525afc23b66d94cc6cb71661e7089896f638373bf49cb1c40fb90c0c0b"
+    },
+    {
+      "path": "sces/records/verification/apg-2021-close-research--1.json",
+      "sha256": "fbe2d0f77351e016d9f005837ee2ac74cb7614f256d04fad8e57e3691ae3e959"
+    },
+    {
+      "path": "sces/records/verification/apg-2021-close-review--1.json",
+      "sha256": "62eff40a92798b4ab850845e42373aaa22f5be793945f2b521bb5b83d5a6063a"
+    },
+    {
+      "path": "sces/records/verification/apg-2021-held-research--1.json",
+      "sha256": "936b3490c6de2904dae4c0c1605d79a60a248f18b1f4476cd875edda07c4631b"
+    },
+    {
+      "path": "sces/records/verification/apg-2021-held-review--1.json",
+      "sha256": "04a85002c3e964da5910af8d04b0977f3b63bcbbb091327865110f64b65c6ed6"
+    },
+    {
+      "path": "sces/records/verification/apg-2021-open-research--1.json",
+      "sha256": "367382947139b1dcbc7d10018eb63c855339ff96281b84238fc3cbe98dc5aff9"
+    },
+    {
+      "path": "sces/records/verification/apg-2021-open-review--1.json",
+      "sha256": "937b4f8c26220a03385091924169ea66fdf3fa902b2d21eab885d2db30202c2b"
+    }
+  ]
+}

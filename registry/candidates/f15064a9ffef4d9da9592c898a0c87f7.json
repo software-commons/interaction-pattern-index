@@ -1,0 +1,10 @@
+{
+  "id": "f15064a9ffef4d9da9592c898a0c87f7",
+  "task": "accordion-01",
+  "origin": "Directed inquiry into W3C accordion guidance before source inspection.",
+  "recorded_at": "2026-12-31T06:19:12Z",
+  "target": "Keyboard activation from expanded with collapse available",
+  "role": "candidate",
+  "state": "open",
+  "reason": "Test whether closing the target depends on a choice of design. Check the collapsed state signal."
+}
