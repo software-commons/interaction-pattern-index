@@ -1,0 +1,10 @@
+{
+  "id": "b31085f1062d4d4ba0e3414604635522",
+  "task": "accordion-01",
+  "origin": "Directed inquiry into W3C accordion guidance before source inspection.",
+  "recorded_at": "2026-12-31T06:19:12Z",
+  "target": "Keyboard activation from collapsed",
+  "role": "candidate",
+  "state": "open",
+  "reason": "Determine which keys open the target and whether opening closes a sibling. Check the expanded state signal."
+}

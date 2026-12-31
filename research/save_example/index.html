@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Which draft was saved? · Interaction Pattern Index</title>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="model.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap split">
+      <div class="brand">
+        <svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 21 16 14 30 21 16 28Z" fill="#b8d6ff" stroke="currentColor" stroke-width="2"/>
+          <path d="M2 14 16 7 30 14 16 21Z" fill="#fdfbf5" stroke="currentColor" stroke-width="2"/>
+          <path d="M2 8 16 1 30 8 16 15Z" fill="currentColor"/>
+        </svg>
+        <div>Software Commons<span>Interaction Pattern Index</span></div>
+      </div>
+      <button type="button" id="reset" class="quiet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2.5 7"/></svg>
+        Reset
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro split">
+      <div>
+        <h1>Which draft was <em>saved?</em></h1>
+        <p>Send a note, keep editing and decide which reply arrives first.</p>
+      </div>
+      <svg viewBox="0 0 275 108" width="275" height="108" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 76C46 100 105 30 69 33S95 123 164 58" stroke-dasharray="5 7"/>
+          <path d="m155 41 108-32-41 81-26-29-16 12-2-20Z" fill="#ccddff"/>
+          <path d="m155 41 108-32-85 44Z" fill="white"/>
+          <path d="m180 73 11-18 72-46-85 44Z" fill="currentColor"/>
+          <path d="m191 55 31 35 41-81Z" fill="#e2edff"/>
+          <path d="m145 9 7 11m-25-2 11 9m-19 7 12 3" stroke="#c96937" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+    <noscript>Enable JavaScript to run this offline exercise.</noscript>
+
+    <div class="workbench">
+      <section aria-labelledby="draft-title" class="editor">
+        <div class="split">
+          <h2 id="draft-title">Current draft</h2>
+          <span id="status" class="tag">Unsaved</span>
+        </div>
+        <div class="paper">
+          <label for="draft" id="revision">Revision 1</label>
+          <textarea id="draft" dir="auto" rows="3" maxlength="100" spellcheck="false"
+                    autocomplete="off" autocorrect="off" aria-describedby="hint">The ferry leaves at noon.</textarea>
+        </div>
+        <p id="hint">Use invented text only. Up to 100 characters.</p>
+        <div class="buttons">
+          <button type="button" id="send" class="primary">
+            <span>Send save</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </button>
+          <button type="button" id="change" class="quiet">Change example</button>
+        </div>
+        <div class="feedback" role="status" aria-atomic="true">
+          <strong id="verdict">Revision 1 is unsaved.</strong>
+          <p id="reason">Send a save to freeze a copy. You can still edit the draft while the copy waits.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="list-title" class="delivery">
+        <div class="split">
+          <h2 id="list-title">Save requests</h2>
+          <span id="count">0 pending</span>
+        </div>
+        <div id="empty">
+          <svg viewBox="0 0 180 110" width="180" height="110" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="89" cy="96" rx="74" ry="6" fill="#dbe7fc" stroke="none"/>
+              <path d="M21 66 42 34h96l21 32v24H21Z" fill="#abc7f9"/>
+              <path d="m50 70-5-43 73-10 6 48Z" fill="#fffaf0"/>
+              <g transform="rotate(8 98 50)">
+                <rect x="60" y="16" width="74" height="52" rx="3" fill="white"/>
+                <path d="m60 66 29-26m45 26-29-26M61 18l36 29 36-29" fill="#dce9ff"/>
+                <path d="m61 18 36 29 36-29"/>
+              </g>
+              <path d="M21 66h43l6 10h40l6-10h43v24q0 5-5 5H26q-5 0-5-5Z" fill="#f9fcff"/>
+              <path d="m39 10 6 8m-21 0 10 6m-15 9 9 1" stroke="#c96937" stroke-width="3"/>
+            </g>
+          </svg>
+          <h3>No requests yet</h3>
+          <p>Send the current draft or start with two revisions waiting for replies.</p>
+          <button type="button" id="pair">Load two pending saves</button>
+        </div>
+        <ol id="requests" reversed></ol>
+      </section>
+    </div>
+
+    <details>
+      <summary>Three things to try</summary>
+      <ol>
+        <li><strong>Cancel a save.</strong> Send a save, then choose Cancel or press Escape on its controls.
+          Send again and choose Hand off. Cancellation ends at handoff.</li>
+        <li><strong>Reverse the replies.</strong> Reset and load two pending saves.
+          Deliver success to request 2, then failure to request 1. Check the draft after each reply.</li>
+        <li><strong>Test a retry.</strong> Fail the current save and retry it.
+          Give the failed request a late success. Only the new request can now confirm the draft.</li>
+      </ol>
+    </details>
+  </main>
+  <footer class="wrap">
+    <strong>Synthetic, unqualified exercise.</strong> This page keeps copies in memory only.
+    Reset clears the simulation.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "id": "fda7cfa6f08d45408b57fe1d7c45a5f0",
+  "task": "accordion-01",
+  "origin": "Directed inquiry into W3C accordion guidance before source inspection.",
+  "recorded_at": "2026-12-31T06:19:12Z",
+  "target": "Direct pointer activation of the header",
+  "role": "candidate",
+  "state": "open",
+  "reason": "Look for a stated pointer input and outcome in the same pattern. Test whether pointer evidence is limited to an example or silent."
+}

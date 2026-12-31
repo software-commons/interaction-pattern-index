@@ -1,0 +1,147 @@
+:root {
+  --ink: #192d49;
+  --blue: #174db6;
+  --muted: #53657b;
+  --rule: #ccd6e1;
+  --pale: #eef4ff;
+  color: var(--ink);
+  background: #f8f7f1;
+  font: 100%/1.45 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ol { margin: 0; }
+.wrap { width: min(69rem, 92%); margin-inline: auto; }
+.split, .brand, .buttons { display: flex; align-items: center; gap: .75rem; }
+.split { justify-content: space-between; flex-wrap: wrap; }
+.buttons { flex-wrap: wrap; gap: .55rem; }
+header { border-bottom: 1px solid var(--rule); }
+header .wrap { padding-block: 1rem; }
+.brand { font-size: 1.025rem; font-weight: 730; line-height: 1.25; letter-spacing: -.02em; }
+.brand span { display: block; color: var(--muted); font-size: .85rem; font-weight: 500; letter-spacing: 0; }
+.brand svg, .intro svg, em { color: var(--blue); }
+.intro { padding-block: clamp(1.65rem, 3.4vw, 3.5rem); }
+.intro svg { width: 24%; height: auto; }
+h1 { font: 500 clamp(2.35rem, 5.2vw, 4.35rem)/1.08 Georgia, serif; letter-spacing: -.045em; }
+.intro p { font-size: clamp(1rem, 1.5vw, 1.18rem); color: var(--muted); margin-top: .65rem; }
+h2 { font-size: 1.375rem; line-height: 1.25; letter-spacing: -.035em; }
+h3 { font-size: 1.08rem; letter-spacing: -.015em; }
+
+button, summary { font: 650 .96rem/1.35 system-ui, sans-serif; cursor: pointer; }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.85rem;
+  padding: .65rem 1rem;
+  color: var(--blue);
+  border: 1px solid #9cb4de;
+  border-radius: .48rem;
+  background: white;
+}
+button svg { fill: none; stroke: currentColor; stroke-width: 2; width: 1.2rem; height: 1.2rem; }
+button:hover { background: var(--pale); border-color: var(--blue); }
+button.quiet { background: transparent; color: var(--ink); border-color: transparent; }
+button.quiet:hover { background: #e7eef7; }
+button.primary { color: white; background: var(--blue); border-color: var(--blue); }
+button.primary:enabled:hover { background: #0f3580; }
+button:disabled { color: #4e5f75; background: #e5ebf1; border-color: transparent; cursor: default; }
+:focus-visible { outline: 3px solid #a2410c; outline-offset: 3px; }
+:focus { scroll-margin-block: 1rem; }
+
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  box-shadow: 0 5px 15px #192d4909;
+  background: white;
+}
+section { padding: clamp(1.25rem, 2.8vw, 2rem); }
+.delivery { border-left: 1px solid var(--rule); background: #f8fbff; border-radius: 0 1rem 1rem 0; }
+.tag, #count {
+  font-size: .85rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+#count { color: var(--muted); }
+.tag { background: #e8edf4; color: #394d69; padding: .25rem .65rem; border-radius: 1rem; }
+[data-phase="waiting"], [data-phase="queued"] { background: #fff1ce; color: #79510a; }
+[data-phase="failed"] { background: #ffe5e1; color: #97251d; }
+[data-phase="committed"] { background: #d9f4e8; color: #075b43; }
+.paper { border: 1px solid #859ab2; border-radius: .5rem; padding: .85rem 1.1rem; margin-top: 1.5rem; }
+.paper:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+label {
+  display: block;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 650;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+textarea {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 0;
+  margin-top: .45rem;
+  font: 1.35rem/2.1rem Georgia, serif;
+  color: var(--ink);
+  background: repeating-linear-gradient(transparent 0 calc(2.1rem - 1px), #d6e1ef 0 2.1rem);
+  resize: vertical;
+  min-height: 4.2rem;
+}
+textarea:focus { outline: none; }
+#hint, .request p, #empty p, footer { font-size: .91rem; color: var(--muted); }
+#hint { margin: .5rem 0 1rem; }
+.feedback { margin-top: 1.5rem; padding: 1rem 1.1rem; background: var(--pale); border-left: .26rem solid var(--blue); }
+.feedback p { margin-top: .2rem; font-size: .965rem; }
+#empty { display: grid; justify-items: center; text-align: center; margin-block: 3rem 1rem; }
+#empty svg { color: var(--blue); margin-bottom: .75rem; }
+#empty p { margin: .45rem 0 1.2rem; max-width: 29ch; }
+[hidden] { display: none !important; }
+#requests { padding: 0; list-style: none; }
+.request { margin-top: 1rem; padding: 1rem; background: white; border: 1px solid var(--rule); border-radius: .65rem; }
+.request .split { gap: .4rem; }
+.request h3 { font-size: 1rem; }
+.request h3 span { font-size: .915rem; font-weight: 500; color: var(--muted); }
+.request .copy { margin-block: .35rem; font: 1.1rem/1.35 Georgia, serif; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.request .buttons { margin-top: .85rem; }
+.request button { padding-inline: .8rem; }
+details { margin-block: 1.25rem; }
+summary { padding-block: .85rem; color: var(--blue); }
+details ol { max-width: 74ch; padding-left: 1.5rem; }
+details li { margin-block: .5rem; }
+footer { border-top: 1px solid var(--rule); padding-block: 1.15rem 2.25rem; }
+footer strong { color: var(--ink); }
+
+@media (min-width: 50rem) {
+  .editor { align-self: start; }
+  @media (min-height: 43rem) {
+    .editor { position: sticky; top: 0; }
+  }
+}
+@media (max-width: 49.99rem) {
+  .intro svg { display: none; }
+  .workbench { grid-template-columns: minmax(0, 1fr); }
+  .delivery { border: 0; border-top: 1px solid var(--rule); border-radius: 0 0 1rem 1rem; }
+  .paper { margin-top: 1rem; }
+  #empty { margin-block: 1.5rem .5rem; }
+  #empty svg { height: 4.5rem; width: auto; }
+}
+@media (max-width: 29rem) {
+  header .wrap { gap: .4rem; padding-block: .65rem; }
+  .brand { gap: .4rem; font-size: .93rem; }
+  .brand span { font-size: .74rem; }
+  .brand svg { width: 1.65rem; }
+  h2 { font-size: 1.19rem; }
+  section { padding: 1rem; }
+  button, .request button { padding-inline: .55rem; font-size: .9rem; }
+  .paper { padding: .8rem; }
+  .request { padding: .7rem; }
+  .feedback { margin-top: 1rem; }
+}
+@media (forced-colors: active) {
+  textarea:focus { outline: 2px solid Highlight; }
+}
